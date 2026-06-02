@@ -1,0 +1,77 @@
+﻿@model List<Rehber.Data.Kisi>
+
+@{
+    ViewData["Title"] = "Kurumsal Rehber Sistemi";  
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary"><i class="bi bi-person-lines-fill"></i> Kurumsal Şirket Rehberi</h2>
+        <a href="/Home/Ekle" class="btn btn-success"><i class="bi bi-person-plus-fill"></i> Yeni Kişi Ekle</a>
+    </div>
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <form action="/Home/Index" method="get" class="d-flex">
+                <input type="text" name="arama" class="form-control me-2" placeholder="Ad, soyad, şirket veya şehir ara..." value="@ViewBag.SonArama" />
+                <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Ara</button>
+                @if (!string.IsNullOrEmpty(ViewBag.SonArama))
+                {
+                    <a href="/Home/Index" class="btn btn-outline-secondary ms-2">Temizle</a>
+                }
+            </form>
+        </div>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover table-striped mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>T.C. Kimlik No</th>
+                        <th>Şirket</th>
+                        <th>Departman</th>
+                        <th>Unvan</th>
+                        <th>Şehir</th>
+                        <th>Telefon</th>
+                        <th>E-Posta</th>
+                        <th class="text-center">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        @foreach (var kisi in Model)
+                        {
+                            <tr>
+                                <td><strong>@kisi.Ad @kisi.Soyad</strong></td>
+                                <td>@kisi.TCNo</td>
+                                <td>@kisi.SirketAdi</td>
+                                <td><span class="badge bg-secondary">@kisi.DepartmanAdi</span></td>
+                                <td>@kisi.UnvanAdi</td>
+                                <td>@kisi.SehirAdi</td>
+                                <td>@kisi.TelefonNo</td>
+                                <td><a href="mailto:@kisi.Eposta">@kisi.Eposta</a></td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="/Home/Duzenle/@kisi.KisiID" class="btn btn-warning text-white">
+                                            <i class="bi bi-pencil-square"></i> Düzenle
+                                        </a>
+                                        <a href="/Home/Sil/@kisi.KisiID" class="btn btn-danger" onclick="return confirm('@kisi.Ad @kisi.Soyad isimli kişiyi silmek istediğinize emin misiniz?')">
+                                            <i class="bi bi-trash-fill"></i> Sil
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9" class="text-center text-muted p-4">Rehberde henüz kayıtlı kimse bulunamadı.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

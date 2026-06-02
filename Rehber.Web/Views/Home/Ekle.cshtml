@@ -1,0 +1,93 @@
+﻿@model Rehber.Data.Kisi
+
+@{
+    ViewData["Title"] = "Yeni Kişi Ekle";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0"><i class="bi bi-person-plus-fill"></i> Yeni Personel Kaydı</h4>
+        </div>
+        <div class="card-body">
+            <form action="/Home/Ekle" method="post">
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label">Ad</label>
+                        <input type="text" name="Ad" class="form-control" required />
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Soyad</label>
+                        <input type="text" name="Soyad" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">T.C. Kimlik Numarası</label>
+                    <input type="text" name="TCNo" class="form-control" maxlength="11" minlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="11 haneli T.C. No" required />
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label">Şirket</label>
+                        <select name="SirketID" class="form-select" required>
+                            <option value="">Seçiniz...</option>
+                            @foreach (var sirket in ViewBag.Sirketler)
+                            {
+                                <option value="@sirket.Key">@sirket.Value</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Departman</label>
+                        <select name="DepartmanID" class="form-select" required>
+                            <option value="">Seçiniz...</option>
+                            @foreach (var dep in ViewBag.Departmanlar)
+                            {
+                                <option value="@dep.Key">@dep.Value</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label">Unvan</label>
+                        <select name="UnvanID" class="form-select" required>
+                            <option value="">Seçiniz...</option>
+                            @foreach (var unvan in ViewBag.Unvanlar)
+                            {
+                                <option value="@unvan.Key">@unvan.Value</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Şehir</label>
+                        <select name="SehirID" class="form-select" required>
+                            <option value="">Seçiniz...</option>
+                            @foreach (var sehir in ViewBag.Sehirler)
+                            {
+                                <option value="@sehir.Key">@sehir.Value</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Telefon Numarası</label>
+                    <input type="tel" name="TelefonNo" class="form-control" maxlength="11" minlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="05551112233" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">E-Posta Adresi</label>
+                    <input type="email" name="Eposta" class="form-control" placeholder="ornek@mail.com" required />
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="/Home/Index" class="btn btn-secondary">İptal Et</a>
+                    <button type="submit" class="btn btn-success px-4">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
